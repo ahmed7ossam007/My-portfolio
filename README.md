@@ -1,15 +1,19 @@
-# Ahmed Hossam Mitwally Portfolio
+# Ahmed Hossam — portfolio
 
-Welcome to my personal portfolio website!  
-This site showcases my skills in **web development, programming, and technical content creation**.  
-It was built using **HTML, CSS, and JavaScript** with a modern dark theme.
+My personal site, built by hand with plain HTML, CSS and JavaScript and hosted on GitHub Pages.
 
-### 🔹 Features:
-- Responsive layout for all devices  
-- Sections for About Me and Projects  
-- Dark UI with clean typography  
-- Easy to update and customize  
+- No framework, no build step, no dependencies.
+- One stylesheet and one small script, both loaded from the same origin.
+- Light and dark themes, following the system setting by default.
+- Responsive layout from small phones up to wide screens.
+- Respects `prefers-reduced-motion`.
 
-### 💻 Author:
-**Ahmed Hossam Mitwally**  
-Computer Science Student | Web Developer | Tech Enthusiast
+Live: https://ahmed7ossam007.github.io/My-portfolio/
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | Page structure and content |
+| `style.css` | All styling, including both themes |
+| `script.js` | Theme toggle, footer year, scroll reveal |
