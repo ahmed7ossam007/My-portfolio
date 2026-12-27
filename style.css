@@ -388,7 +388,13 @@ a { color: inherit; }
   color: var(--text);
 }
 
-.card-links { margin-top: auto; padding-top: 0.4rem; }
+.card-links {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
 .card-links a {
   display: inline-flex;
   align-items: center;
