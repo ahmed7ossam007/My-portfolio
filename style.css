@@ -1,19 +1,30 @@
 /* Ahmed Hossam — personal site
-   Hand-written CSS. No framework, no build step. */
+   Hand-written CSS. No framework, no build step.
+
+   Colour system — 60 / 30 / 10
+   60%  --bg       primary field    deep ink navy (dark) / cool paper (light)
+   30%  --surface  supporting       slate panels, cards, chips
+   10%  --accent   accent           teal, only where something should be
+                                    clicked: primary buttons, card links,
+                                    focus rings, hover states
+   Text is neutral and lives in the 60% field. Nothing else is coloured,
+   so the accent keeps its pull. */
 
 :root {
-  --bg: #0a0c10;
-  --surface: #10141a;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.17);
-  --text: #e9edf3;
-  --muted: #98a2b3;
-  --accent: #5eead4;
-  --accent-2: #7dd3fc;
-  --accent-ink: #05201c;
-  --glow-1: rgba(94, 234, 212, 0.16);
-  --glow-2: rgba(125, 211, 252, 0.11);
-  --header-bg: rgba(10, 12, 16, 0.74);
+  --bg: #0a1017;                    /* 60% primary */
+  --surface: #161e29;               /* 30% supporting */
+  --chip-bg: rgba(255, 255, 255, 0.045);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e8eef6;
+  --muted: #94a1b2;
+  --accent: #2dd4bf;                /* 10% accent */
+  --accent-ink: #04211d;
+  --glow-1: rgba(45, 212, 191, 0.17);
+  --glow-2: rgba(148, 163, 184, 0.08);
+  --accent-tint: rgba(45, 212, 191, 0.10);
+  --accent-line: rgba(45, 212, 191, 0.30);
+  --header-bg: rgba(10, 16, 23, 0.76);
   --wrap: 1080px;
   --radius: 18px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -21,18 +32,20 @@
 }
 
 [data-theme="light"] {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --border: rgba(9, 12, 20, 0.10);
-  --border-strong: rgba(9, 12, 20, 0.20);
-  --text: #0c1116;
-  --muted: #5a6473;
-  --accent: #0d9488;
-  --accent-2: #0284c7;
+  --bg: #f2f5f8;                    /* 60% primary */
+  --surface: #ffffff;               /* 30% supporting */
+  --chip-bg: rgba(12, 20, 33, 0.045);
+  --border: rgba(12, 20, 33, 0.10);
+  --border-strong: rgba(12, 20, 33, 0.20);
+  --text: #0c1421;
+  --muted: #56616f;
+  --accent: #0f766e;                /* 10% accent */
   --accent-ink: #ffffff;
-  --glow-1: rgba(13, 148, 136, 0.10);
-  --glow-2: rgba(2, 132, 199, 0.09);
-  --header-bg: rgba(246, 247, 249, 0.78);
+  --glow-1: rgba(15, 118, 110, 0.10);
+  --glow-2: rgba(100, 116, 139, 0.06);
+  --accent-tint: rgba(15, 118, 110, 0.11);
+  --accent-line: rgba(15, 118, 110, 0.36);
+  --header-bg: rgba(242, 245, 248, 0.80);
   color-scheme: light;
 }
 
@@ -140,7 +153,7 @@ a { color: inherit; }
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   color: var(--accent-ink);
   font-size: 0.72rem;
   font-weight: 800;
@@ -270,7 +283,7 @@ a { color: inherit; }
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: var(--accent);
   color: var(--accent-ink);
 }
 .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.05); }
@@ -311,13 +324,23 @@ a { color: inherit; }
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--muted);
 }
 
 .section h2 {
   font-size: clamp(1.85rem, 4.6vw, 2.7rem);
   line-height: 1.1;
   letter-spacing: -0.03em;
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 2px;
+  margin-top: 0.9rem;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .section-sub {
@@ -366,7 +389,8 @@ a { color: inherit; }
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--text);
+  background: var(--chip-bg);
 }
 
 .meta {
@@ -380,7 +404,7 @@ a { color: inherit; }
 .meta li {
   padding: 0.18rem 0.6rem;
   border-radius: 6px;
-  background: var(--glow-1);
+  background: var(--chip-bg);
   border: 1px solid var(--border);
   font-size: 0.72rem;
   font-weight: 600;
@@ -409,6 +433,18 @@ a { color: inherit; }
 .card-links a:hover { border-bottom-color: var(--accent); }
 
 .card-quiet { background: transparent; border-style: dashed; }
+
+/* The first card is the featured one: it carries the accent tint so the eye
+   lands there first, on its "Open calculator" link. */
+.cards .card:first-child {
+  background: linear-gradient(180deg, var(--accent-tint), var(--surface) 62%);
+  border-color: var(--accent-line);
+}
+
+/* Supporting bands: two of the four sections sit on the 30% layer, which
+   gives the page a rhythm without spending any accent on it. */
+.section#about,
+.section#contact { background: var(--surface); }
 
 /* ---------- about ---------- */
 
@@ -446,7 +482,6 @@ a { color: inherit; }
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1px;
-  background: var(--border);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
@@ -455,6 +490,7 @@ a { color: inherit; }
 .skill {
   padding: clamp(1.2rem, 3vw, 1.7rem);
   background: var(--bg);
+  box-shadow: 0 0 0 1px var(--border);
   transition: background 0.22s ease;
 }
 .skill:hover { background: var(--surface); }
@@ -468,6 +504,7 @@ a { color: inherit; }
 /* ---------- footer ---------- */
 
 .site-footer {
+  background: var(--surface);
   border-top: 1px solid var(--border);
   padding-block: 1.8rem;
 }
